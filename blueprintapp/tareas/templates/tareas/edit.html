@@ -1,49 +1,91 @@
 {% extends 'base.html' %}
 
 {% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8 col-lg-6">
+        
+        <div class="card border-0 shadow-sm rounded-3 bg-white p-4 p-md-5">
+            
+            <div class="d-flex align-items-center mb-4">
+                <div class="bg-warning-subtle text-warning-emphasis p-3 rounded-3 me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                    <i class="fa-solid fa-pen-to-square fa-lg"></i>
+                </div>
+                <div>
+                    <h3 class="fw-bold text-dark mb-0">Editar Tarea</h3>
+                    <p class="text-muted small mb-0">Modifica los detalles o actualiza el estado actual.</p>
+                </div>
+            </div>
 
-<div class="card shadow p-4">
+            <hr class="text-muted opacity-25 mb-4">
 
-    <h1 class="mb-4">Editar Tarea</h1>
+            <form method="POST">
+                
+                <div class="mb-4">
+                    <label for="descripcion" class="form-label fw-semibold text-secondary small text-uppercase">
+                        Descripción de la Tarea
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0 text-muted">
+                            <i class="fa-solid fa-align-left"></i>
+                        </span>
+                        <textarea name="descripcion" 
+                                  id="descripcion"
+                                  class="form-control border-start-0 ps-0 bg-light-focus" 
+                                  rows="3" 
+                                  placeholder="Escribe la descripción de la tarea..." 
+                                  required>{{ tarea.descripcion }}</textarea>
+                    </div>
+                </div>
 
-    <form method="POST">
+                <div class="mb-4 bg-light p-3 rounded-3 d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center">
+                        <i class="fa-solid fa-circle-check text-muted me-3 fa-lg"></i>
+                        <div>
+                            <label class="form-check-label fw-medium text-dark d-block mb-0" for="completado">
+                                Marcar como Completada
+                            </label>
+                            <span class="text-muted small">Cambia el estado de resolución de la tarea.</span>
+                        </div>
+                    </div>
+                    <div class="form-check form-switch mb-0 fs-5">
+                        <input type="checkbox" 
+                               name="completado" 
+                               id="completado" 
+                               class="form-check-input role-switch" 
+                               style="cursor: pointer;"
+                               {% if tarea.completado %}checked{% endif %}>
+                    </div>
+                </div>
 
-        <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center mt-4 pt-2">
+                    <a href="{{ url_for('bp_tarea.index') }}" class="btn btn-link text-muted text-decoration-none fw-medium px-0">
+                        <i class="fa-solid fa-arrow-left-long me-2"></i> Cancelar
+                    </a>
+                    
+                    <button type="submit" class="btn btn-warning px-4 py-2 fw-semibold shadow-sm d-inline-flex align-items-center gap-2 text-dark">
+                        <i class="fa-solid fa-rotate"></i> Actualizar Tarea
+                    </button>
+                </div>
 
-            <label class="form-label">
-                Descripción
-            </label>
+            </form>
 
-            <input type="text"
-                   name="descripcion"
-                   value="{{ tarea.descripcion }}"
-                   class="form-control">
-
-        </div>
-
-        <div class="mb-3 form-check">
-
-            <input type="checkbox"
-                   name="completado"
-                   class="form-check-input"
-
-                   {% if tarea.completado %}
-                   checked
-                   {% endif %}
-            >
-
-            <label class="form-check-label">
-                Completado
-            </label>
-
-        </div>
-
-        <button class="btn btn-warning">
-            Actualizar
-        </button>
-
-    </form>
-
+        </div> </div>
 </div>
 
+<style>
+    /* Retoques de enfoque específicos para el flujo de edición */
+    .bg-light-focus:focus {
+        background-color: #fff !important;
+        border-color: #ffc107 !important;
+        box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25) !important;
+    }
+    .input-group:focus-within .input-group-text {
+        border-color: #ffc107 !important;
+        background-color: #fff !important;
+    }
+    .form-switch .form-check-input:checked {
+        background-color: #198754; /* Mantiene verde al activarse para consistencia de éxito */
+        border-color: #198754;
+    }
+</style>
 {% endblock %}
